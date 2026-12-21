@@ -1,0 +1,18 @@
+{
+  "score_threshold": 0.35,
+  "iou_threshold": 0.33,
+  "nested_box_containment_threshold": 0.9,
+  "split_box_gt_coverage_threshold": 0.9,
+  "business_labels": ["hair", "stains"],
+  "datasets": [
+    {"name": "001_unstandard_bed_clean", "gt_dir": "datasets/001_unstandard__bed_clean/gt_data", "pred_dir": "datasets/001_unstandard__bed_clean/pred_data"},
+    {"name": "002_unstandard_bed_hair", "gt_dir": "datasets/002_unstandard__bed_hair/gt_data", "pred_dir": "datasets/002_unstandard__bed_hair/pred_data"},
+    {"name": "003_unstandard_wash_desk_clean", "gt_dir": "datasets/003_unstandard__wash_desk_clean/gt_data", "pred_dir": "datasets/003_unstandard__wash_desk_clean/pred_data"},
+    {"name": "004_unstandard_wash_desk_hair", "gt_dir": "datasets/004_unstandard__wash_desk_hair/gt_data", "pred_dir": "datasets/004_unstandard__wash_desk_hair/pred_data"},
+    {"name": "005_standard_bed_clean", "gt_dir": "datasets/005_standard_bed_clean/gt_data", "pred_dir": "datasets/005_standard_bed_clean/pred_data"},
+    {"name": "006_standard_bed_hair", "gt_dir": "datasets/006_standard_bed_hair/gt_data", "pred_dir": "datasets/006_standard_bed_hair/pred_data"},
+    {"name": "007_standard_bed_stain", "gt_dir": "datasets/007_standard_bed_stain/gt_data", "pred_dir": "datasets/007_standard_bed_stain/pred_data"},
+    {"name": "008_standard_wash_desk_clean", "gt_dir": "datasets/008_standard_wash_desk_clean/gt_data", "pred_dir": "datasets/008_standard_wash_desk_clean/pred_data"},
+    {"name": "009_standard_wash_desk_hair", "gt_dir": "datasets/009_standard_wash_desk_hair/gt_data", "pred_dir": "datasets/009_standard_wash_desk_hair/pred_data"}
+  ]
+}

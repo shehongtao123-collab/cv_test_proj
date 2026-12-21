@@ -1,0 +1,18 @@
+# 评测运行时生成的报告、标注图及中间 JSON 文件体积较大，不纳入版本控制。
+# 保留 outputs/.gitkeep，使目录本身可被 Git 跟踪。
+outputs/*
+!outputs/.gitkeep
+
+# Python 运行缓存
+__pycache__/
+*.py[cod]
+
+# 本机安装的前端/Node 依赖（此处为指向本机运行时的符号链接）
+node_modules
+
+# 临时调试与原始采集文件；评测脚本不依赖 bmp_pic。
+result.jpg
+bmp_pic/
+
+# 本地评测数据集：体积较大，统一通过共享存储或 Git LFS 管理。
+datasets/

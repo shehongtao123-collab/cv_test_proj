@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${report_title}</title>
+  <style>
+    :root { --navy:#173f5f; --blue:#20639b; --green:#18864b; --red:#cb3b37; --amber:#b66a00; --line:#dce4ec; --paper:#fff; --bg:#f4f7fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:#1f2933; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif; line-height:1.55; }
+    main { max-width:1280px; margin:0 auto; padding:34px 22px 56px; }
+    .hero { background:var(--navy); color:#fff; padding:28px 32px; border-radius:12px; box-shadow:0 8px 20px #173f5f26; }
+    h1 { margin:0 0 5px; font-size:28px; } .meta { margin:0; opacity:.85; font-size:14px; }
+    h2 { font-size:20px; color:var(--navy); margin:30px 0 12px; } h3 { margin:0; color:var(--navy); font-size:18px; }
+    .rules, .detail { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+    .rules ul { margin:0; padding-left:20px; }.rules li+li { margin-top:7px; }
+    .legend { margin-top:12px; font-size:14px; display:flex; gap:16px; flex-wrap:wrap; }.legend span::before { content:""; display:inline-block; width:12px; height:12px; margin-right:6px; border-radius:2px; vertical-align:-1px; }.gt::before { background:var(--green); }.pred::before { background:var(--red); }.ignored::before { background:var(--amber); }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }.metric { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px; }.metric .name { color:#52606d; font-size:14px; }.metric .value { color:var(--navy); font-size:30px; font-weight:750; margin-top:3px; }.metric .formula { font-size:12px; color:#7b8794; margin-top:2px; }
+    .table-wrap { overflow:auto; background:var(--paper); border:1px solid var(--line); border-radius:10px; } table { width:100%; border-collapse:collapse; font-size:14px; } th { background:#eaf1f7; color:var(--navy); text-align:left; white-space:nowrap; } th,td { padding:10px 12px; border-bottom:1px solid var(--line); } td.num,th.num { text-align:right; } tr:last-child td { border-bottom:0; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(450px,1fr)); gap:18px; }.detail { padding:14px; }.detail-summary { margin:9px 0 12px; color:#52606d; font-size:14px; }.detail img { display:block; width:100%; height:auto; background:#111; border-radius:6px; }.tag { display:inline-block; border-radius:999px; padding:2px 8px; font-size:12px; margin-left:6px; font-weight:600; }.ok { background:#e4f5ea; color:#136c39; }.issue { background:#fdeceb; color:#a72e2a; }
+    footer { font-size:12px; color:#7b8794; margin-top:26px; }
+    @media (max-width:700px) { main { padding:18px 12px 36px; }.hero { padding:22px; }.metrics { grid-template-columns:1fr; }.cards { grid-template-columns:1fr; } h1 { font-size:23px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero"><h1>${report_title}</h1><p class="meta">生成时间：${evaluation_time}　|　评测图像：${image_count} 张</p></section>
+    <h2>评测规则</h2>
+    <section class="rules"><ul><li>真值目录：<code>${gt_dir}</code></li><li>预测目录：<code>${pred_dir}</code></li><li>置信度过滤：${score_rule}</li><li>IoU 匹配：${iou_rule}</li></ul><div class="legend"><span class="gt">绿色：真值框</span><span class="pred">红色：有效预测框</span><span class="ignored">黄色：低置信度忽略框</span></div></section>
+    <h2>总体指标</h2>
+    <section class="metrics"><article class="metric"><div class="name">算法检出率（按框）</div><div class="value">${detection_rate}</div><div class="formula">匹配框数 / 真值框数</div></article><article class="metric"><div class="name">算法漏检率（按框）</div><div class="value">${miss_rate}</div><div class="formula">漏检框数 / 真值框数</div></article><article class="metric"><div class="name">算法误检率（按框）</div><div class="value">${false_positive_rate}</div><div class="formula">误检框数 / 有效预测框数</div></article></section>
+    <h2>总体计数</h2><section class="table-wrap"><table><thead><tr><th>真值框</th><th>预测框（过滤前）</th><th>低分忽略框</th><th>嵌套抑制框</th><th>拆分合并框</th><th>有效预测框</th><th>匹配</th><th>误检</th><th>漏检</th></tr></thead><tbody><tr><td>${ground_truth}</td><td>${pred_before}</td><td>${ignored}</td><td>${suppressed_nested}</td><td>${suppressed_split}</td><td>${pred_after}</td><td>${matches}</td><td>${false_positives}</td><td>${false_negatives}</td></tr></tbody></table></section>
+    <h2>逐图明细</h2><section class="cards">${image_cards}</section>
+    <footer>评测采用按 IoU 从高到低的一对一匹配。每个真值框和预测框最多匹配一次。</footer>
+  </main>
+</body>
+</html>

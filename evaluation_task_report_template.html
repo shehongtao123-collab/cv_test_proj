@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoU 批量评测任务报告</title>
+  <style>
+    :root { --navy:#173f5f; --line:#dce4ec; --bg:#f4f7fa; --paper:#fff; } * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:#1f2933; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif; line-height:1.55; }
+    main { max-width:1280px; margin:0 auto; padding:34px 22px 56px; }.hero { background:var(--navy); color:#fff; padding:28px 32px; border-radius:12px; } h1 { margin:0 0 5px; font-size:28px; }.meta { margin:0; opacity:.85; font-size:14px; } h2 { color:var(--navy); font-size:20px; margin:30px 0 12px; }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }.metric { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px; }.name { color:#52606d; font-size:14px; }.value { color:var(--navy); font-weight:750; font-size:30px; margin-top:3px; }.formula { color:#7b8794; font-size:12px; }
+    .table-wrap { overflow:auto; background:var(--paper); border:1px solid var(--line); border-radius:10px; } table { width:100%; border-collapse:collapse; font-size:14px; } th { background:#eaf1f7; color:var(--navy); text-align:left; white-space:nowrap; } th,td { padding:10px 12px; border-bottom:1px solid var(--line); } tr:last-child td { border-bottom:0; } td.num,th.num { text-align:right; } a { color:#155b91; font-weight:650; text-decoration:none; } a:hover { text-decoration:underline; } footer { font-size:12px; color:#7b8794; margin-top:24px; }
+    @media (max-width:700px) { main { padding:18px 12px 36px; }.hero { padding:22px; }.metrics { grid-template-columns:1fr; } h1 { font-size:23px; } }
+  </style>
+</head>
+<body><main>
+  <section class="hero"><h1>IoU 批量评测任务报告</h1><p class="meta">生成时间：${evaluation_time}　|　数据集：${dataset_count} 个</p></section>
+  <h2>算法指标（按框）</h2>
+  <section class="metrics"><article class="metric"><div class="name">总体检出率</div><div class="value">${detection_rate}</div><div class="formula">所有数据集匹配框数 / 所有真值框数</div></article><article class="metric"><div class="name">总体漏检率</div><div class="value">${miss_rate}</div><div class="formula">所有数据集漏检框数 / 所有真值框数</div></article><article class="metric"><div class="name">总体误检率</div><div class="value">${false_positive_rate}</div><div class="formula">所有数据集误检框数 / 所有有效预测框数</div></article></section>
+  <h2>待分析测试用例</h2>
+  <section class="table-wrap"><table><thead><tr><th>优先级</th><th>数据集</th><th>图片</th><th class="num">匹配</th><th class="num">误检框</th><th class="num">漏检框</th><th class="num">问题总数</th><th>标注图</th></tr></thead><tbody>${problem_case_rows}</tbody></table></section>
+  <h2>数据集报告</h2>
+  <section class="table-wrap"><table><thead><tr><th>数据集</th><th class="num">图像数</th><th class="num">真值框</th><th class="num">有效预测框</th><th class="num">匹配</th><th class="num">误检</th><th class="num">漏检</th><th class="num">检出率</th><th class="num">漏检率</th><th class="num">误检率</th><th>详情</th></tr></thead><tbody>${dataset_rows}</tbody></table></section>
+  <footer>所有数据集采用统一阈值和一对一 IoU 匹配规则。点击“打开报告”可查看逐图标注和详细结果。</footer>
+</main></body></html>
